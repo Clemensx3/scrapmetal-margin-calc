@@ -1,0 +1,7 @@
+app:
+  admin:
+    username: ${ADMIN_USERNAME:demo}
+    password: ${ADMIN_PASSWORD:demo123}
+  apis:
+    metalprice:
+      fallback-enabled: true

@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scrapmetal-margin-calc-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-scrapmetal_calc}
+      POSTGRES_USER: ${DB_USER:-scrapmetal}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-scrapmetal_dev}
+    ports:
+      # Mapped to 5433 on host to avoid conflicts with other local PostgreSQL instances on 5432
+      - "${DB_HOST_PORT:-5433}:5432"
+    volumes:
+      - scrapmetal_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-scrapmetal} -d ${DB_NAME:-scrapmetal_calc}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  scrapmetal_pgdata:
