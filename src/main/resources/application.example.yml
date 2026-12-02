@@ -39,6 +39,8 @@ app:
       api-key: ${METALPRICE_API_KEY:}
       sync-cron: "0 0 7,14 * * *"
       fallback-enabled: false
+      unit: ${METALPRICE_API_UNIT:OUNCE}
+      min-manual-refresh-interval-seconds: 300
     openrouteservice:
       base-url: https://api.openrouteservice.org
       api-key: ${OPENROUTESERVICE_API_KEY:}
